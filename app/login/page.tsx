@@ -1,9 +1,10 @@
-
 'use client'
 
 import { useState } from 'react'
-import { createClient } from '../../lib/supabase/client'
+import Link from 'next/link'
 import { useRouter } from 'next/navigation'
+import { createClient } from '@/lib/supabase/client'
+import { SponsorPathLogo } from '@/components/SponsorPathLogo'
 
 export default function LoginPage() {
   const router = useRouter()
@@ -21,7 +22,7 @@ export default function LoginPage() {
     const supabase = createClient()
 
     const { error } = await supabase.auth.signInWithPassword({
-      email,
+      email: email.trim(),
       password,
     })
 
@@ -36,37 +37,55 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-slate-100 p-6">
-      <div className="w-full max-w-md rounded-2xl bg-white p-8 shadow-lg">
-        <h1 className="mb-2 text-3xl font-bold text-slate-900">
-          Welcome Back
+    <main className="flex min-h-screen flex-col items-center justify-center bg-slate-50 px-4 py-12">
+      <div className="mb-8">
+        <SponsorPathLogo />
+      </div>
+
+      <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
+        <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+          Welcome back
         </h1>
 
-        <p className="mb-6 text-slate-500">
-          Login to your SponsorPath account.
+        <p className="mt-1.5 text-sm text-slate-600">
+          Sign in to your SponsorPath account.
         </p>
 
-        <form onSubmit={handleLogin} className="space-y-4">
+        <form onSubmit={handleLogin} className="mt-6 space-y-4">
           <div>
-            <label className="mb-1 block font-medium">Email</label>
+            <label
+              htmlFor="email"
+              className="mb-1.5 block text-sm font-medium text-slate-800"
+            >
+              Email
+            </label>
             <input
+              id="email"
               required
               type="email"
+              autoComplete="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full rounded-lg border p-3"
-              placeholder="Enter your email"
+              className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-slate-900 placeholder:text-slate-400 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-500/20"
+              placeholder="you@example.com"
             />
           </div>
 
           <div>
-            <label className="mb-1 block font-medium">Password</label>
+            <label
+              htmlFor="password"
+              className="mb-1.5 block text-sm font-medium text-slate-800"
+            >
+              Password
+            </label>
             <input
+              id="password"
               required
               type="password"
+              autoComplete="current-password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full rounded-lg border p-3"
+              className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-slate-900 placeholder:text-slate-400 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-500/20"
               placeholder="Enter your password"
             />
           </div>
@@ -74,23 +93,29 @@ export default function LoginPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full rounded-lg bg-blue-700 p-3 font-semibold text-white hover:bg-blue-800 disabled:opacity-50"
+            className="w-full rounded-lg bg-slate-900 px-4 py-3 text-sm font-semibold text-white transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-60"
           >
             {loading ? 'Logging in...' : 'Login'}
           </button>
 
           {message && (
-            <p className="text-center text-sm text-red-600">
+            <p
+              role="alert"
+              className="rounded-lg border border-red-200 bg-red-50 p-3 text-center text-sm text-red-700"
+            >
               {message}
             </p>
           )}
         </form>
 
-        <p className="mt-5 text-center text-sm text-slate-600">
-          Don't have an account?{' '}
-          <a href="/signup" className="font-semibold text-blue-700">
+        <p className="mt-6 text-center text-sm text-slate-600">
+          Don&apos;t have an account?{' '}
+          <Link
+            href="/signup"
+            className="font-semibold text-teal-700 hover:text-teal-800 hover:underline"
+          >
             Sign up
-          </a>
+          </Link>
         </p>
       </div>
     </main>
