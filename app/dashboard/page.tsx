@@ -3,6 +3,7 @@ import { io } from 'next/cache'
 import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
 import { SponsorPathLogo } from '@/components/SponsorPathLogo'
+import { AppShell } from '@/components/AppShell'
 import { handleLogout } from './actions'
 
 type ProfileRow = {
@@ -134,36 +135,8 @@ export default async function DashboardPage() {
       : profile.role || 'Member'
 
   return (
-    <div className="min-h-screen bg-slate-50">
-      <header className="border-b border-slate-200 bg-white">
-        <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
-          <SponsorPathLogo href="/" size="sm" />
-
-          <div className="flex items-center gap-3 sm:gap-4">
-            <span
-              className={`hidden rounded-full px-3 py-1 text-xs font-semibold ring-1 sm:inline-flex ${
-                isSponsor
-                  ? 'bg-teal-50 text-teal-800 ring-teal-200'
-                  : 'bg-slate-100 text-slate-800 ring-slate-200'
-              }`}
-            >
-              {roleLabel} Account
-            </span>
-
-            <form action={handleLogout}>
-              <button
-                type="submit"
-                className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 transition hover:border-slate-400 hover:bg-slate-50"
-              >
-                Logout
-              </button>
-            </form>
-          </div>
-        </div>
-      </header>
-
-      <main className="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
-        <section className="overflow-hidden rounded-2xl bg-slate-900 p-6 text-white shadow-sm sm:p-8">
+    <AppShell role={profile.role}>
+      <section className="overflow-hidden rounded-2xl bg-slate-900 p-6 text-white shadow-sm sm:p-8">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <p className="text-sm font-medium text-teal-300">
@@ -415,7 +388,6 @@ export default async function DashboardPage() {
             )}
           </section>
         </div>
-      </main>
-    </div>
+    </AppShell>
   )
 }
