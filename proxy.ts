@@ -7,6 +7,7 @@ const PROTECTED_PREFIXES = [
   '/marketplace',
   '/applications',
   '/offers',
+  '/athlete',
   '/athletes',
   '/opportunities',
   '/sponsor',

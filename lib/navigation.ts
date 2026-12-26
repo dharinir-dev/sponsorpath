@@ -14,8 +14,16 @@ export const ATHLETE_NAV_ITEMS: NavItem[] = [
     matchPrefixes: ['/marketplace/opportunities'],
   },
   { label: 'My Applications', href: '/applications' },
-  { label: 'Sponsorship Offers', href: '/offers' },
-  { label: 'My Profile', href: '/profile' },
+  {
+    label: 'Sponsorship Offers',
+    href: '/athlete/offers',
+    matchPrefixes: ['/athlete/offers'],
+  },
+  {
+    label: 'My Profile',
+    href: '/profile',
+    matchPrefixes: ['/profile'],
+  },
 ]
 
 export const SPONSOR_NAV_ITEMS: NavItem[] = [
@@ -25,15 +33,26 @@ export const SPONSOR_NAV_ITEMS: NavItem[] = [
     href: '/athletes',
     matchPrefixes: ['/athletes'],
   },
-  { label: 'Post Opportunity', href: '/opportunities/create' },
   {
-    label: 'Manage Opportunities',
-    href: '/opportunities/manage',
-    matchPrefixes: ['/opportunities/manage'],
+    label: 'Create Opportunity',
+    href: '/sponsor/opportunities/new',
+    matchPrefixes: ['/sponsor/opportunities/new'],
   },
-  { label: 'Applications', href: '/sponsor/applications' },
-  { label: 'My Offers', href: '/sponsor/offers' },
-  { label: 'Company Profile', href: '/profile' },
+  {
+    label: 'My Opportunities',
+    href: '/sponsor/opportunities',
+  },
+  {
+    label: 'Applications',
+    href: '/sponsor/applications',
+    matchPrefixes: ['/sponsor/applications'],
+  },
+  { label: 'My Offers', href: '/offers', matchPrefixes: ['/offers'] },
+  {
+    label: 'Company Profile',
+    href: '/sponsor/profile',
+    matchPrefixes: ['/sponsor/profile'],
+  },
 ]
 
 export function getNavItemsForRole(role: UserRole | string | null): NavItem[] {
