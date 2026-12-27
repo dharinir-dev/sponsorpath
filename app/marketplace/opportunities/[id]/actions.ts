@@ -2,6 +2,7 @@
 
 import { revalidatePath } from 'next/cache'
 import { createClient } from '@/lib/supabase/server'
+import { createEventNotification } from '@/lib/notifications'
 import { isValidUuid, validateApplicationMessage } from '@/lib/validation'
 import type { ProfileRow } from '@/lib/types'
 
@@ -117,7 +118,7 @@ export async function applyToOpportunity(
   }
 
   // Always derive athlete_id from the authenticated session user.
-  const { error: insertError } = await supabase
+  const { data: insertedApplication, error: insertError } = await supabase
     .from('opportunity_applications')
     .insert({
       opportunity_id: opportunityId,
@@ -125,6 +126,8 @@ export async function applyToOpportunity(
       message: messageResult.value,
       status: 'pending',
     })
+    .select('id')
+    .single<{ id: string }>()
 
   if (insertError) {
     if (insertError.code === '23505') {
@@ -149,9 +152,19 @@ export async function applyToOpportunity(
     }
   }
 
+  if (insertedApplication?.id) {
+    await createEventNotification(
+      supabase,
+      'application_received',
+      insertedApplication.id
+    )
+  }
+
   revalidatePath(`/marketplace/opportunities/${opportunityId}`)
   revalidatePath('/marketplace/opportunities')
   revalidatePath('/applications')
+  revalidatePath('/sponsor/applications')
+  revalidatePath('/dashboard')
 
   return {
     success: true,

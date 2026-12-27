@@ -2,6 +2,7 @@
 
 import { revalidatePath } from 'next/cache'
 import { createClient } from '@/lib/supabase/server'
+import { createEventNotification } from '@/lib/notifications'
 import { isValidUuid } from '@/lib/validation'
 import type { ProfileRow } from '@/lib/types'
 
@@ -162,9 +163,16 @@ export async function reviewApplication(
     }
   }
 
+  await createEventNotification(
+    supabase,
+    decision === 'accepted' ? 'application_accepted' : 'application_rejected',
+    normalizedId
+  )
+
   revalidatePath('/sponsor/applications')
   revalidatePath('/applications')
   revalidatePath(`/marketplace/opportunities/${opportunity.id}`)
+  revalidatePath('/dashboard')
 
   return {
     success: true,

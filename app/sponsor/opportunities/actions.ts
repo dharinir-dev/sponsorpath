@@ -106,6 +106,7 @@ export async function createOpportunity(
 
   revalidatePath('/sponsor/opportunities')
   revalidatePath('/marketplace/opportunities')
+  revalidatePath('/dashboard')
   redirect('/sponsor/opportunities')
 }
 
@@ -266,6 +267,7 @@ export async function setOpportunityStatus(
   revalidatePath(`/marketplace/opportunities/${normalizedId}`)
   revalidatePath('/applications')
   revalidatePath('/sponsor/applications')
+  revalidatePath('/dashboard')
 
   return {
     success: true,
@@ -344,6 +346,7 @@ export async function deleteOpportunity(
   revalidatePath('/applications')
   revalidatePath('/sponsor/applications')
   revalidatePath('/offers')
+  revalidatePath('/dashboard')
 
   return {
     success: true,

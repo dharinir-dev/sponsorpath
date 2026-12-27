@@ -139,7 +139,6 @@ sponsorpath/
 │   │   └── sponsor/
 │   ├── marketplace/
 │   │   └── opportunities/
-│   ├── test_connection/
 │   ├── globals.css
 │   ├── layout.tsx
 │   └── page.tsx

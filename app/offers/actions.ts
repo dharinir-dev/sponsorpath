@@ -123,7 +123,9 @@ export async function withdrawOffer(offerId: string): Promise<WithdrawOfferResul
   }
 
   revalidatePath('/offers')
+  revalidatePath('/athlete/offers')
   revalidatePath(`/athletes/${offer.athlete_id}`)
+  revalidatePath('/dashboard')
 
   return {
     success: true,

@@ -6,9 +6,52 @@ export type ApplicationStatus = 'pending' | 'accepted' | 'rejected' | 'withdrawn
 
 export type OfferStatus = 'pending' | 'accepted' | 'rejected' | 'withdrawn'
 
+export type NotificationType =
+  | 'application_received'
+  | 'application_accepted'
+  | 'application_rejected'
+  | 'offer_received'
+  | 'offer_accepted'
+  | 'offer_rejected'
+
+export type NotificationEntityType = 'application' | 'opportunity' | 'offer'
+
 export type VerificationStatus = 'unverified' | 'pending' | 'verified'
 
 export type CurrencyCode = 'INR' | 'USD'
+
+export type NotificationRow = {
+  id: string
+  recipient_id: string
+  type: NotificationType | string
+  title: string
+  message: string
+  entity_type: NotificationEntityType | string
+  entity_id: string
+  is_read: boolean
+  read_at: string | null
+  created_at: string
+}
+
+export type AthleteAnalytics = {
+  totalApplications: number
+  pendingApplications: number
+  acceptedApplications: number
+  rejectedApplications: number
+  offersReceived: number
+  acceptedOffers: number
+}
+
+export type SponsorAnalytics = {
+  totalOpportunities: number
+  openOpportunities: number
+  closedOpportunities: number
+  applicationsReceived: number
+  pendingApplications: number
+  acceptedApplications: number
+  offersSent: number
+  acceptedOffers: number
+}
 
 export type ProfileRow = {
   id: string

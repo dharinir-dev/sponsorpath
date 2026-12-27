@@ -2,6 +2,7 @@
 
 import { revalidatePath } from 'next/cache'
 import { createClient } from '@/lib/supabase/server'
+import { createEventNotification } from '@/lib/notifications'
 import {
   isAllowedCurrency,
   isValidUuid,
@@ -214,7 +215,7 @@ export async function sendSponsorshipOffer(
   }
 
   // Always derive sponsor_id from the authenticated session user.
-  const { error: insertError } = await supabase
+  const { data: insertedOffer, error: insertError } = await supabase
     .from('sponsorship_offers')
     .insert({
       sponsor_id: user.id,
@@ -226,6 +227,8 @@ export async function sendSponsorshipOffer(
       currency,
       status: 'pending',
     })
+    .select('id')
+    .single<{ id: string }>()
 
   if (insertError) {
     if (insertError.code === '23505') {
@@ -257,9 +260,15 @@ export async function sendSponsorshipOffer(
     }
   }
 
+  if (insertedOffer?.id) {
+    await createEventNotification(supabase, 'offer_received', insertedOffer.id)
+  }
+
   revalidatePath(`/athletes/${athleteId}`)
   revalidatePath('/athletes')
   revalidatePath('/offers')
+  revalidatePath('/athlete/offers')
+  revalidatePath('/dashboard')
 
   return {
     success: true,

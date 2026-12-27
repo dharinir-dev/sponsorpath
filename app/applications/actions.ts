@@ -120,6 +120,8 @@ export async function withdrawApplication(
   revalidatePath('/applications')
   revalidatePath('/marketplace/opportunities')
   revalidatePath(`/marketplace/opportunities/${application.opportunity_id}`)
+  revalidatePath('/sponsor/applications')
+  revalidatePath('/dashboard')
 
   return {
     success: true,

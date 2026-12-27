@@ -2,6 +2,7 @@
 
 import { revalidatePath } from 'next/cache'
 import { createClient } from '@/lib/supabase/server'
+import { createEventNotification } from '@/lib/notifications'
 import { isValidUuid } from '@/lib/validation'
 import type { ProfileRow } from '@/lib/types'
 
@@ -140,9 +141,16 @@ export async function respondToOffer(
     }
   }
 
+  await createEventNotification(
+    supabase,
+    decision === 'accepted' ? 'offer_accepted' : 'offer_rejected',
+    normalizedId
+  )
+
   revalidatePath('/athlete/offers')
   revalidatePath('/offers')
   revalidatePath(`/athletes/${user.id}`)
+  revalidatePath('/dashboard')
 
   return {
     success: true,

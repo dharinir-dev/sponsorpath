@@ -1,5 +1,6 @@
 import { SponsorPathLogo } from '@/components/SponsorPathLogo'
 import { DesktopNav, MobileNav } from '@/components/AppNav'
+import { NotificationCenter } from '@/components/NotificationCenter'
 import { handleLogout } from '@/app/dashboard/actions'
 import { getNavItemsForRole } from '@/lib/navigation'
 import type { UserRole } from '@/lib/types'
@@ -25,7 +26,9 @@ export function AppShell({ role, children }: AppShellProps) {
 
           <DesktopNav items={navItems} />
 
-          <div className="flex shrink-0 items-center gap-3">
+          <div className="flex shrink-0 items-center gap-2.5 sm:gap-3">
+            <NotificationCenter role={role} />
+
             <span
               className={`hidden rounded-full px-3 py-1 text-xs font-semibold ring-1 ring-inset lg:inline-flex ${
                 isSponsor

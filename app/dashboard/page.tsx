@@ -4,6 +4,12 @@ import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
 import { SponsorPathLogo } from '@/components/SponsorPathLogo'
 import { AppShell } from '@/components/AppShell'
+import {
+  AthleteAnalyticsSection,
+  SponsorAnalyticsSection,
+} from '@/components/DashboardAnalytics'
+import { getAthleteAnalytics, getSponsorAnalytics } from '@/lib/analytics'
+import type { AthleteAnalytics, SponsorAnalytics } from '@/lib/types'
 import { handleLogout } from './actions'
 
 type ProfileRow = {
@@ -110,21 +116,35 @@ export default async function DashboardPage() {
 
   let athleteProfile: AthleteProfileRow | null = null
   let sponsorProfile: SponsorProfileRow | null = null
+  let athleteAnalytics: AthleteAnalytics | null = null
+  let athleteAnalyticsError: string | null = null
+  let sponsorAnalytics: SponsorAnalytics | null = null
+  let sponsorAnalyticsError: string | null = null
 
   if (isAthlete) {
-    const { data } = await supabase
-      .from('athlete_profiles')
-      .select('sport, age_group, level, bio, funding_goal, verification_status')
-      .eq('user_id', user.id)
-      .maybeSingle<AthleteProfileRow>()
-    athleteProfile = data
+    const [profileRes, analyticsRes] = await Promise.all([
+      supabase
+        .from('athlete_profiles')
+        .select('sport, age_group, level, bio, funding_goal, verification_status')
+        .eq('user_id', user.id)
+        .maybeSingle<AthleteProfileRow>(),
+      getAthleteAnalytics(supabase, user.id),
+    ])
+    athleteProfile = profileRes.data
+    athleteAnalytics = analyticsRes.data
+    athleteAnalyticsError = analyticsRes.error
   } else if (isSponsor) {
-    const { data } = await supabase
-      .from('sponsor_profiles')
-      .select('company_name, industry, budget_range, interests')
-      .eq('user_id', user.id)
-      .maybeSingle<SponsorProfileRow>()
-    sponsorProfile = data
+    const [profileRes, analyticsRes] = await Promise.all([
+      supabase
+        .from('sponsor_profiles')
+        .select('company_name, industry, budget_range, interests')
+        .eq('user_id', user.id)
+        .maybeSingle<SponsorProfileRow>(),
+      getSponsorAnalytics(supabase, user.id),
+    ])
+    sponsorProfile = profileRes.data
+    sponsorAnalytics = analyticsRes.data
+    sponsorAnalyticsError = analyticsRes.error
   }
 
   const displayName = profile.full_name || 'Member'
@@ -163,6 +183,20 @@ export default async function DashboardPage() {
             )}
           </div>
         </section>
+
+        {isAthlete && (
+          <AthleteAnalyticsSection
+            analytics={athleteAnalytics}
+            error={athleteAnalyticsError}
+          />
+        )}
+
+        {isSponsor && (
+          <SponsorAnalyticsSection
+            analytics={sponsorAnalytics}
+            error={sponsorAnalyticsError}
+          />
+        )}
 
         <div className="mt-8 grid gap-6 lg:grid-cols-3">
           <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm lg:col-span-1">
